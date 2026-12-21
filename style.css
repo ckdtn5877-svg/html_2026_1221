@@ -1,0 +1,73 @@
+/* 기본 글씨와 가운데 정렬 */
+* { box-sizing: border-box; }
+body, h1, h2, h3, p { margin: 0; }
+body { font: 15px/1.6 Arial, "Malgun Gothic", sans-serif; color: #282821; }
+a { color: inherit; text-decoration: none; }
+button, input { font: inherit; color: inherit; border: none; background: none; }
+button { cursor: pointer; }
+img { width: 100%; display: block; object-fit: cover; }
+.wrap { width: 90%; max-width: 1120px; margin: auto; }
+
+/* 상단 메뉴와 검색창 */
+header { border-bottom: 1px solid #eee; }
+header .wrap, nav, form, h2, .controls { display: flex; align-items: center; justify-content: space-between; }
+header .wrap { min-height: 84px; }
+.logo { width: 155px; }
+nav { gap: 34px; font-weight: bold; }
+nav a:hover, h2 a:hover { text-decoration: underline; }
+form { border-bottom: 1px solid #59594d; padding: 5px 0; }
+input { width: 155px; font-size: 14px; }
+
+/* 배너 안에서 글자와 버튼의 위치를 잡습니다. */
+.banner { position: relative; background: #373729; color: white; }
+.slide { display: none; height: clamp(340px, 32vw, 490px); position: relative; }
+.slide:first-child { display: block; }
+.slide img { height: 100%; }
+.slide .wrap {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+.slide::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, #161308a8, transparent 80%);
+}
+.slide h1 { font-size: clamp(31px, 3vw, 48px); line-height: 1.32; letter-spacing: -2px; margin: 16px 0 28px; }
+.controls { position: absolute; bottom: 24px; right: 5%; background: #1119; border-radius: 30px; }
+.controls button { width: 44px; font-size: 24px; }
+.controls span { font-size: 13px; }
+
+/* 한 줄에 숙소 네 곳 */
+section.wrap, main.wrap { margin: 58px auto; }
+main.wrap { min-height: 60vh; }
+h2 { font-size: 25px; letter-spacing: -1px; margin-bottom: 20px; }
+h2 a { font-size: 14px; font-weight: normal; letter-spacing: 0; }
+.grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 36px 20px; }
+.photo { overflow: hidden; }
+.photo img { aspect-ratio: 5 / 4; transition: transform .3s; }
+article a:hover img { transform: scale(1.05); }
+article p { margin-top: 14px; color: #73736a; font-size: 13px; }
+h3 { margin: 3px 0 6px; font-size: 18px; }
+.like { width: 100%; margin-top: 14px; padding: 7px; border: 1px solid #ddd; }
+.like:hover { background: #f5f4ee; }
+
+/* 상세 페이지와 하단 안내 */
+#detail { display: grid; grid-template-columns: 3fr 2fr; align-items: center; gap: 5%; margin-top: 24px; }
+#detail p { margin: 16px 0; color: #67675e; }
+footer { padding: 34px 0; background: #f6f5f1; color: #666; font-size: 13px; }
+
+/* 작은 화면은 두 칸으로 배치합니다. */
+@media (max-width: 900px) {
+    header .wrap { flex-wrap: wrap; padding: 16px 0; gap: 15px; }
+    nav { order: 3; width: 100%; gap: 4px; font-size: 14px; }
+    .logo { width: 120px; }
+    input { width: 110px; }
+    .grid { grid-template-columns: 1fr 1fr; gap: 24px 12px; }
+    #detail { display: block; }
+    h2 { font-size: 21px; }
+    section.wrap, main.wrap { margin: 34px auto; }
+}

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>셀렉셔니스트 | 숙소 찾기</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- 공통 메뉴 -->
+    <header>
+        <div class="wrap">
+            <a href="index.html"><img class="logo" src="images/logo.png" alt="SELECTIONIST"></a>
+            <nav>
+                <a href="list.html">전체 숙소</a>
+                <a href="list.html?group=추천">추천</a>
+                <a href="list.html?group=신규">신규</a>
+                <a href="list.html?group=할인">할인</a>
+                <a href="list.html?group=찜">♡ 찜 목록</a>
+            </nav>
+            <form action="list.html">
+                <input type="search" name="q" placeholder="지역이나 숙소명" aria-label="지역이나 숙소명">
+                <button>검색</button>
+            </form>
+        </div>
+    </header>
+    <main class="wrap">
+        <h2 id="title">전체 숙소</h2>
+        <div class="grid" id="list"></div>
+    </main>
+    <footer>
+        <div class="wrap">SELECTIONIST &nbsp; | &nbsp; 개인 학습용 숙소 소개 페이지 · 실제 예약은 지원하지 않습니다.</div>
+    </footer>
+    <!-- 숙소 데이터를 먼저 불러온 후 화면에 표시합니다. -->
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
